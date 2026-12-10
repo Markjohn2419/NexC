@@ -3,6 +3,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 import json
 import subprocess
 import os
+from urllib.parse import urlsplit
 
 # Project directory
 PROJECT_FOLDER = os.path.dirname(os.path.abspath(__file__))
@@ -18,6 +19,7 @@ FRONTEND_URL = "https://nexc-kappa.vercel.app"
 class NexCServer(BaseHTTPRequestHandler):
 
     def do_GET(self):
+        path = urlsplit(self.path).path
 
         if self.path in ("/", "/health"):
             self.send_response(200)
@@ -29,6 +31,7 @@ class NexCServer(BaseHTTPRequestHandler):
         self.send_error(404)
 
     def do_HEAD(self):
+        path = urlsplit(self.path).path
 
         if self.path in ("/", "/health"):
             self.send_response(200)
@@ -38,6 +41,7 @@ class NexCServer(BaseHTTPRequestHandler):
         self.send_error(404)
 
     def do_OPTIONS(self):
+        path = urlsplit(self.path).path
 
         if self.path == "/run":
             self.send_response(204)
@@ -59,8 +63,9 @@ class NexCServer(BaseHTTPRequestHandler):
         self.send_error(404)
 
     def do_POST(self):
+        path = urlsplit(self.path).path
 
-        if self.path != "/run":
+        if path != "/run":
             self.send_error(404)
             return
 
