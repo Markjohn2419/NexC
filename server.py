@@ -14,40 +14,46 @@ INPUT_FILE = os.path.join(PROJECT_FOLDER, "ide_input.txt")
 
 class NexCServer(BaseHTTPRequestHandler):
 
-    def do_GET(self):
+   def do_GET(self):
 
-        if self.path == "/":
-            self.path = "/index.html"
-
-        filename = os.path.join(
-            PROJECT_FOLDER,
-            self.path.lstrip("/")
-        )
-
-        if not os.path.isfile(filename):
-            self.send_error(404)
-            return
-
-        extension = os.path.splitext(filename)[1]
-
-        content_types = {
-            ".html": "text/html",
-            ".css": "text/css",
-            ".js": "application/javascript"
-        }
-
-        content_type = content_types.get(
-            extension,
-            "application/octet-stream"
-        )
-
-        with open(filename, "rb") as file:
-            content = file.read()
-
+    if self.path in ("/", "/health"):
         self.send_response(200)
-        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Type", "text/plain")
         self.end_headers()
-        self.wfile.write(content)
+        self.wfile.write(b"NexC backend is running.")
+        return
+
+    self.send_error(404)
+
+    def do_HEAD(self):
+
+     if self.path in ("/", "/health"):
+        self.send_response(200)
+        self.end_headers()
+        return
+
+    self.send_error(404)
+
+    def do_OPTIONS(self):
+
+     if self.path == "/run":
+        self.send_response(204)
+        self.send_header(
+            "Access-Control-Allow-Origin",
+            "https://nexc-kappa.vercel.app"
+        )
+        self.send_header(
+            "Access-Control-Allow-Methods",
+            "POST, OPTIONS"
+        )
+        self.send_header(
+            "Access-Control-Allow-Headers",
+            "Content-Type"
+        )
+        self.end_headers()
+        return
+
+    self.send_error(404)
 
     def do_POST(self):
 
@@ -139,6 +145,11 @@ class NexCServer(BaseHTTPRequestHandler):
     def send_json(self, data, status=200):
 
         response = json.dumps(data).encode("utf-8")
+
+        self.send_header(
+    "Access-Control-Allow-Origin",
+    "https://nexc-kappa.vercel.app"
+)
 
         self.send_response(status)
         self.send_header("Content-Type", "application/json")
