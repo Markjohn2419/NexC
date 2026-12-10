@@ -309,7 +309,12 @@ runButton.addEventListener("click", async () => {
         });
 
 
-        const result = await response.json();
+       const responseText = await response.text();
+
+        console.log("HTTP Status:", response.status);
+        console.log("Response:", responseText);
+
+        const result = JSON.parse(responseText);
 
 
         if (!response.ok) {
