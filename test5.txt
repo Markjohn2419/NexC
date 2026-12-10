@@ -1,0 +1,14 @@
+START {
+    HOLD INT a = 20.
+    HOLD INT b = 5.
+    HOLD INT result = 0.
+    HOLD CHAR name = "Joshua".
+
+    DO name = "NexC".
+    DO result = a + b * 2 - 5.
+
+    SHOW name.
+    SHOW result.
+    SHOW a + b.
+    SHOW 10 * 2.
+}

@@ -1,0 +1,2 @@
+HOLD INT x = 5.
+SHOW x.

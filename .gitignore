@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.DS_Store
+
+# Compiled files
+*.exe
+*.o
+lex.yy.c
+y.tab.c
+y.tab.h
+
+# Temporary files
+ide_input.txt
+
+# Backup copies
+*- Copy*

@@ -1,0 +1,6 @@
+HOLD INT a__1 = 5.
+HOLD INT 2x = 5.
+HOLD INT total_ = 5.
+DO x = 5 # 2.
+HOLD INT @ = 1.
+SHOW "Hello.

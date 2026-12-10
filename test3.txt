@@ -1,0 +1,4 @@
+START {
+    HOLD INT a__1 = 5.
+    SHOW 1.
+}

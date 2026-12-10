@@ -1,0 +1,404 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: #e2e8f0;
+}
+
+/* Header */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: #111c33;
+    border-bottom: 1px solid #26344d;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.logo span {
+    color: #38bdf8;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #38bdf8;
+}
+
+/* Main Container */
+
+.container {
+    width: 84%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* Hero */
+
+.hero {
+    padding: 55px 0 35px;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 36px;
+    margin-bottom: 12px;
+    color: #ffffff;
+}
+
+.hero p {
+    color: #94a3b8;
+    font-size: 15px;
+}
+
+/* Sections */
+
+.editor-section,
+.output-section,
+.reference-section {
+    margin-top: 30px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+h2 {
+    font-size: 20px;
+    color: #f8fafc;
+}
+
+/* Editor Buttons */
+
+.editor-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#fileInput {
+    display: none;
+}
+
+.secondary-button,
+.run-button {
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.secondary-button {
+    background: #334155;
+    color: white;
+}
+
+.run-button {
+    background: #0284c7;
+    color: white;
+}
+
+.run-button:hover {
+    background: #0369a1;
+}
+
+.secondary-button:hover {
+    background: #475569;
+}
+
+/* Code Editor */
+
+#codeEditor {
+    width: 100%;
+    height: 350px;
+    padding: 20px;
+    background: #020617;
+    color: #7dd3fc;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    outline: none;
+    resize: vertical;
+    font-family: Consolas, monospace;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.editor-footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: #1e293b;
+    color: #94a3b8;
+    font-size: 12px;
+    border-radius: 0 0 6px 6px;
+}
+
+/* Output Tabs */
+
+.output-section h2 {
+    margin-bottom: 15px;
+}
+
+.tabs {
+    display: flex;
+    gap: 5px;
+    border-bottom: 1px solid #334155;
+}
+
+.tab {
+    padding: 12px 20px;
+    background: #1e293b;
+    color: #94a3b8;
+    border: none;
+    cursor: pointer;
+}
+
+.tab.active {
+    background: #0284c7;
+    color: white;
+}
+
+.tab-content {
+    display: none;
+    background: #020617;
+    border: 1px solid #334155;
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    min-height: 220px;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.tab-content pre {
+    padding: 20px;
+    color: #86efac;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-x: auto;
+}
+
+/* Language Reference */
+
+.reference-section {
+    margin-bottom: 60px;
+}
+
+.reference-section h2 {
+    margin-bottom: 20px;
+}
+
+.reference-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+}
+
+.reference-card {
+    padding: 20px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 8px;
+}
+
+.reference-card h3 {
+    color: #38bdf8;
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.reference-card p {
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #111c33;
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+    .container {
+        width: 92%;
+    }
+
+    .header {
+        padding: 18px 4%;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        gap: 12px;
+    }
+}
+
+
+/* NexC Code Editor with Line Numbers */
+
+.editor-container {
+    display: flex;
+    width: 100%;
+    height: 350px;
+    background: #020617;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+#lineNumbers {
+    width: 50px;
+    min-width: 50px;
+    padding: 20px 12px;
+    background: #111827;
+    color: #64748b;
+    text-align: right;
+    font-family: Consolas, monospace;
+    font-size: 15px;
+    line-height: 1.7;
+    overflow: hidden;
+    user-select: none;
+}
+
+.code-area {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    overflow: hidden;
+}
+
+#highlighting,
+#codeEditor {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 20px;
+    border: none;
+    font-family: Consolas, monospace;
+    font-size: 15px;
+    line-height: 1.7;
+    tab-size: 4;
+    white-space: pre;
+    overflow: auto;
+}
+
+#highlighting {
+    pointer-events: none;
+    color: #e2e8f0;
+    background: transparent;
+}
+
+#highlightedCode {
+    font: inherit;
+}
+
+#codeEditor {
+    z-index: 2;
+    resize: none;
+    outline: none;
+    background: transparent;
+    color: transparent;
+    caret-color: white;
+    -webkit-text-fill-color: transparent;
+}
+
+#codeEditor::selection {
+    background: rgba(56, 189, 248, 0.3);
+}
+
+/* NexC Syntax Colors */
+
+.token-keyword {
+    color: #c084fc;
+    font-weight: bold;
+}
+
+.token-type {
+    color: #38bdf8;
+    font-weight: bold;
+}
+
+.token-string {
+    color: #86efac;
+}
+
+.token-number {
+    color: #fbbf24;
+}
+
+.token-comment {
+    color: #64748b;
+    font-style: italic;
+}
+
+
+/* Example Selector */
+
+#exampleSelect {
+    background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #475569;
+    border-radius: 6px;
+    padding: 10px;
+    font-size: 13px;
+    cursor: pointer;
+    outline: none;
+}
+
+#exampleSelect:hover {
+    border-color: #38bdf8;
+}
+
+#exampleSelect option {
+    background: #1e293b;
+    color: white;
+}

@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexC Programming Language</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">NexC<span>.</span></div>
+        <nav>
+            <a href="#editor">Editor</a>
+            <a href="#reference">Language Reference</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <h1>NexC Programming Language</h1>
+            <p>A simple programming language built with Flex, Yacc and C.</p>
+        </section>
+
+        <section class="editor-section" id="editor">
+
+           
+<div class="section-heading">
+    <h2>Code Editor</h2>
+
+    <div class="editor-actions">
+
+        <select id="exampleSelect">
+            <option value="">Choose an Example</option>
+            <option value="hello">Hello NexC</option>
+            <option value="variables">Variables</option>
+            <option value="arithmetic">Arithmetic Operations</option>
+            <option value="expressions">Expressions</option>
+            <option value="assignment">Variable Assignment</option>
+        </select>
+
+        <label for="fileInput" class="secondary-button">Open File</label>
+        <input type="file" id="fileInput" accept=".txt,.nexc">
+
+        <button id="runButton" class="run-button">▶ Run NexC</button>
+
+    </div>
+</div>
+
+
+          
+<div class="editor-container">
+
+    <div id="lineNumbers">1</div>
+
+    <div class="code-area">
+        <pre id="highlighting" aria-hidden="true"><code id="highlightedCode"></code></pre>
+
+        <textarea
+            id="codeEditor"
+            spellcheck="false"
+            autocapitalize="off"
+            autocomplete="off"
+            autocorrect="off"
+        >START {
+    HOLD INT age = 22.
+    HOLD INT score = 95.
+
+    SHOW age.
+    SHOW score.
+}</textarea>
+    </div>
+
+</div>
+
+
+            <div class="editor-footer">
+                <span>NexC Source Code</span>
+                <span id="status">Ready</span>
+            </div>
+
+        </section>
+
+        <section class="output-section">
+
+            <h2>Compiler Results</h2>
+
+            <div class="tabs">
+                <button class="tab active" data-tab="output">Output</button>
+                <button class="tab" data-tab="mips">MIPS64</button>
+                <button class="tab" data-tab="binary">Binary / Hex</button>
+            </div>
+
+            <div class="tab-content active" id="output">
+                <pre id="outputContent">Welcome to NexC IDE!
+
+Click Run NexC to execute your program.</pre>
+            </div>
+
+            <div class="tab-content" id="mips">
+                <pre id="mipsContent">MIPS64 assembly will appear here.</pre>
+            </div>
+
+            <div class="tab-content" id="binary">
+                <pre id="binaryContent">Binary and hexadecimal output will appear here.</pre>
+            </div>
+
+        </section>
+
+        <section class="reference-section" id="reference">
+            <h2>Language Reference</h2>
+
+            <div class="reference-grid">
+
+                <div class="reference-card">
+                    <h3>START</h3>
+                    <p>Begins the program.</p>
+                </div>
+
+                <div class="reference-card">
+                    <h3>HOLD INT</h3>
+                    <p>Declares an integer variable.</p>
+                </div>
+
+                <div class="reference-card">
+                    <h3>HOLD CHAR</h3>
+                    <p>Declares a character variable.</p>
+                </div>
+
+                <div class="reference-card">
+                    <h3>DO</h3>
+                    <p>Assigns a value to a variable.</p>
+                </div>
+
+                <div class="reference-card">
+                    <h3>SHOW</h3>
+                    <p>Displays program output.</p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>NexC Programming Language | CSC112 Project</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
