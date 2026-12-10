@@ -8,7 +8,7 @@ import os
 PROJECT_FOLDER = os.path.dirname(os.path.abspath(__file__))
 
 # Compiler and input file
-COMPILER = os.path.join(PROJECT_FOLDER, "NexC.exe")
+COMPILER = os.path.join(PROJECT_FOLDER, "NexC")
 INPUT_FILE = os.path.join(PROJECT_FOLDER, "ide_input.txt")
 
 
@@ -148,10 +148,11 @@ class NexCServer(BaseHTTPRequestHandler):
 
 
 # Start server
-server = HTTPServer(("127.0.0.1", 8000), NexCServer)
+PORT = int(os.environ.get("PORT", 8000))
 
-print("NexC IDE is running!")
-print("Open http://127.0.0.1:8000 in your browser.")
+server = HTTPServer(("0.0.0.0", PORT), NexCServer)
+
+print(f"NexC IDE is running on port {PORT}!")
 print("Press CTRL+C to stop the server.")
 
 server.serve_forever()
